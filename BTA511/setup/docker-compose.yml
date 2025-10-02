@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:17
+    restart: always
+   
+    environment:
+      POSTGRES_DB: bta511
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD_FILE: /run/secrets/511-db-password-secret
+    volumes:
+      - 511-data:/var/lib/postgresql/data
+    ports:
+      - 5432:5432
+    secrets:
+      - 511-db-password-secret
+
+volumes:
+  511-data:
+
+secrets:
+  511-db-password-secret:
+    external: true
